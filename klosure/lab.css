@@ -1,0 +1,804 @@
+#lab {
+  --klab-accent: #ff4d25;
+  --klab-paper: #f6f4ee;
+  --klab-ink: #181917;
+  --klab-rule: #f6f4ee3d;
+  background: var(--klab-ink);
+  color: var(--klab-paper);
+  padding: var(--section) var(--gutter);
+  font-family: var(--sans);
+}
+#lab button {
+  appearance: none;
+  border: none;
+  background: none;
+  color: inherit;
+  border-radius: 0;
+  cursor: pointer;
+  line-height: 1.3;
+}
+#lab .klab-heading {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: clamp(20px, 2.1vw, 36px);
+}
+#lab .klab-heading h2 {
+  font: 400 clamp(52px, 7vw, 130px)/1 var(--serif);
+  margin: 0;
+  letter-spacing: -0.055em;
+}
+#lab .klab-heading em {
+  font: inherit;
+}
+#lab .klab-heading > span,
+#lab .klab-id,
+#lab .klab-ref {
+  font: 400 12px/1.6 var(--mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+#lab .klab-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(32px, 4vw, 68px) 0 clamp(36px, 4vw, 72px);
+  border-block: 1px solid var(--klab-rule);
+}
+#lab .klab-tabs button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: clamp(12px, 1.25vw, 26px);
+  padding: 20px 0;
+  text-align: left;
+  color: #aaa99f;
+  font: 500 clamp(16px, 1.46vw, 28px)/1.3 var(--sans);
+  letter-spacing: -0.025em;
+  transition: color 0.2s;
+}
+#lab .klab-tabs button > span {
+  font: 400 11px/1.2 var(--mono);
+  letter-spacing: 0;
+}
+#lab .klab-tabs button::before {
+  content: "";
+  height: 2px;
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  transform-origin: 0;
+  transform: scaleX(0);
+  background: var(--klab-accent);
+  transition: transform 0.44s cubic-bezier(0.17, 0.73, 0.28, 1);
+}
+#lab .klab-tabs [aria-selected="true"] {
+  color: var(--klab-paper);
+}
+#lab .klab-tabs [aria-selected="true"] > span {
+  color: #ff7858;
+}
+#lab .klab-tabs [aria-selected="true"]::before {
+  transform: scaleX(1);
+}
+#lab .klab-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+  align-items: center;
+  gap: clamp(42px, 7vw, 130px);
+}
+#lab .klab-copy,
+#lab .klab-surface {
+  animation: klab-enter 0.45s cubic-bezier(0.21, 0.82, 0.31, 1) both;
+}
+#lab .klab-id {
+  color: #ff7654;
+}
+#lab .klab-copy h3 {
+  font: 500 clamp(26px, 2.35vw, 48px)/1.27 var(--sans);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin: 17px 0 22px;
+}
+#lab .klab-copy p {
+  color: #e2e0d7;
+  margin: 0;
+  font: 400 clamp(15px, 1.16vw, 22px)/1.82 var(--sans);
+  text-wrap: pretty;
+}
+#lab .klab-copy .klab-note {
+  color: #afafa8;
+  font-size: clamp(14px, 1vw, 19px);
+  margin-top: 16px;
+}
+#lab .klab-ref {
+  padding-top: 18px;
+  margin-top: 24px;
+  border-top: 1px solid var(--klab-rule);
+  color: #dcdad2;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+#lab .klab-ref a {
+  color: inherit;
+  padding-block: 8px;
+  text-underline-offset: 4px;
+  text-decoration: underline 1px;
+}
+#lab .klab-surface {
+  --klab-space: clamp(19px, 3vw, 65px);
+  background: var(--klab-paper);
+  color: var(--klab-ink);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 var(--klab-space);
+  min-height: clamp(425px, 33vw, 630px);
+}
+#lab .klab-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2vw, 42px);
+  border-bottom: 1px solid #18191738;
+}
+#lab .klab-options button {
+  position: relative;
+  color: #5d5d56;
+  padding: clamp(16px, 1.55vw, 32px) 0;
+  font: 500 clamp(13px, 0.98vw, 19px)/1.3 var(--sans);
+}
+#lab .klab-options [aria-pressed="true"] {
+  color: var(--klab-ink);
+}
+#lab .klab-options button::after {
+  content: "";
+  background: var(--klab-ink);
+  height: 2px;
+  position: absolute;
+  inset: auto 0 -1px;
+  transform: scaleX(0);
+  transition: transform 0.27s cubic-bezier(0.2, 0.86, 0.33, 1);
+}
+#lab .klab-options [aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+#lab .klab-figure {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(24px, 2.4vw, 44px);
+}
+#lab .klab-graph {
+  display: grid;
+  gap: clamp(23px, 2vw, 42px);
+}
+#lab .klab-rname {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 20px;
+  font: 500 clamp(13px, 1.08vw, 19px)/1.4 var(--sans);
+}
+#lab .klab-rname b {
+  font: 500 clamp(15px, 1.27vw, 24px)/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+#lab .klab-track {
+  background: #e1e0d7;
+  margin-top: 12px;
+  height: clamp(18px, 1.7vw, 31px);
+}
+#lab .klab-track i {
+  background: #242521;
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--bar));
+  transform-origin: left;
+  transition: transform 0.56s cubic-bezier(0.15, 0.78, 0.23, 1);
+  animation: klab-bar 0.62s cubic-bezier(0.15, 0.78, 0.23, 1) backwards;
+}
+#lab .klab-row + .klab-row .klab-track i {
+  background: var(--klab-accent);
+}
+#lab .klab-readout {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 40px);
+  border-top: 1px solid #18191738;
+  padding-block: clamp(20px, 1.85vw, 46px);
+}
+#lab .klab-value {
+  font: 400 clamp(56px, 6vw, 112px)/1 var(--serif);
+  letter-spacing: -0.065em;
+  flex-shrink: 0;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+#lab .klab-lookup .klab-value {
+  font-size: clamp(39px, 4vw, 82px);
+}
+#lab .klab-caption {
+  max-width: 19em;
+  font: 400 clamp(13px, 1vw, 19px)/1.55 var(--sans);
+}
+#lab .klab-film,
+#lab .klab-obs-screen {
+  height: clamp(150px, 14vw, 264px);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+#lab .klab-film {
+  margin: auto;
+  aspect-ratio: 16/9;
+  width: auto;
+  max-width: 100%;
+  overflow: hidden;
+  background: #1f211f;
+}
+#lab .klab-film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.51s cubic-bezier(0.15, 0.8, 0.28, 1);
+}
+#lab .klab-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 0 0 36vw #11120ff0;
+  transition: width 0.48s cubic-bezier(0.15, 0.8, 0.28, 1);
+}
+#lab .klab-crop:not([data-option="0"]) .klab-frame {
+  width: 31.640625%;
+  outline: 1px solid var(--klab-paper);
+  outline-offset: -1px;
+}
+#lab .klab-crop[data-option="2"] img {
+  transform: translateY(-9%) scale(0.31640625);
+}
+#lab .klab-reflow {
+  position: absolute;
+  width: 31.64%;
+  left: 34.18%;
+  top: 61%;
+  text-align: center;
+  font: 600 clamp(10px, 0.8vw, 16px)/1.36 var(--sans);
+  opacity: 0;
+  transition: opacity 150ms;
+  text-wrap: balance;
+  pointer-events: none;
+}
+#lab .klab-reflow span {
+  font-weight: 400;
+  color: #ffd2bf;
+}
+#lab .klab-crop[data-option="2"] .klab-reflow {
+  opacity: 1;
+  transition-delay: 0.22s;
+}
+#lab .klab-obs-screen {
+  background: repeating-conic-gradient(#373934 0% 25%, #2e302c 0% 50%) 50%/20px
+    20px;
+}
+#lab .klab-obs-screen img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(85%, 420px);
+  transition: opacity 0.24s;
+  height: auto;
+}
+#lab .klab-code {
+  padding: clamp(15px, 1.85vw, 35px);
+  background: var(--klab-ink);
+  color: var(--klab-paper);
+  display: grid;
+  gap: 7px;
+}
+#lab .klab-code code {
+  font: 400 clamp(13px, 1.15vw, 22px)/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+#lab .klab-code strong {
+  color: #ff7958;
+  font-weight: 500;
+}
+#lab .klab-code b {
+  font: 500 clamp(18px, 1.6vw, 32px)/1.2 var(--sans);
+}
+#lab .klab-arrow {
+  font: 400 20px/1 var(--sans);
+  color: #bdbdb6;
+}
+#lab .klab-lookup[data-option="1"] code + code {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+#lab :is(button, a):focus-visible {
+  outline: 2px solid var(--klab-accent);
+  outline-offset: 3px;
+}
+@keyframes klab-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes klab-enter {
+  from {
+    opacity: 0.32;
+    transform: translateY(8px);
+  }
+}
+@media (hover: hover) {
+  #lab .klab-tabs button:hover {
+    color: #fff;
+  }
+  #lab .klab-ref a:hover {
+    color: #ff7757;
+  }
+  #lab .klab-options button:hover {
+    color: #a63719;
+  }
+}
+@media (max-width: 900px) {
+  #lab .klab-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  #lab .klab-copy h3 {
+    margin: 10px 0 12px;
+  }
+  #lab .klab-ref {
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  #lab .klab-copy .klab-note {
+    margin-top: 8px;
+  }
+  #lab .klab-tabs {
+    margin-block: 26px;
+  }
+  #lab .klab-surface {
+    min-height: 350px;
+  }
+  #lab .klab-film,
+  #lab .klab-obs-screen {
+    height: clamp(145px, 25vw, 210px);
+  }
+}
+@media (max-width: 650px) {
+  #lab .klab-tabs button {
+    display: grid;
+    gap: 7px;
+    text-align: left;
+    padding-block: 12px;
+    font-size: clamp(12px, 3.3vw, 15px);
+  }
+  #lab .klab-tabs button span {
+    font-size: 10px;
+  }
+  #lab .klab-options {
+    gap: 0 14px;
+  }
+  #lab .klab-options button {
+    font-size: 12px;
+  }
+  #lab .klab-rname {
+    gap: 8px;
+    font-size: 12px;
+  }
+  #lab .klab-lookup .klab-readout {
+    display: grid;
+    gap: 9px;
+  }
+  #lab .klab-readout {
+    padding-block: 16px;
+  }
+  #lab .klab-film {
+    height: auto;
+    width: 100%;
+  }
+  #lab .klab-value {
+    font-size: clamp(43px, 11vw, 59px);
+  }
+  #lab .klab-surface {
+    min-height: 320px;
+    --klab-space: 16px;
+  }
+  #lab .klab-caption {
+    font-size: 12px;
+  }
+  #lab .klab-ref {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lab *,
+  #lab *::before,
+  #lab *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Study plate. Controls remain in the normal document flow. */
+#lab {
+  --klab-ink: #10100f;
+  padding-top: clamp(26px, 4vw, 80px);
+  position: relative;
+  isolation: isolate;
+}
+.klab-stage {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  margin-bottom: clamp(38px, 5vw, 100px);
+}
+.klab-intro {
+  position: relative;
+  z-index: 1;
+  padding-block: 3vw;
+}
+.klab-intro > span,
+.klab-legend {
+  font: 500 clamp(11px, 0.86vw, 16px)/1.35 var(--mono);
+  letter-spacing: 0.05em;
+}
+#lab .klab-intro h2 {
+  font: 400 min(15.4vw, 27vh, 310px)/0.95 var(--serif);
+  letter-spacing: -0.055em;
+  word-spacing: 0.045em;
+  white-space: nowrap;
+  margin: 0.15em 0 0.24em;
+}
+.klab-intro h2 em {
+  font-weight: 400;
+}
+#lab .klab-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  font: 500 clamp(15px, 1.28vw, 24px)/1.3 var(--sans);
+  padding-block: 6px;
+}
+#lab .klab-jump i {
+  border-radius: 100%;
+  width: clamp(44px, 3.8vw, 76px);
+  aspect-ratio: 1;
+  border: 1px solid #fff7;
+  display: grid;
+  place-items: center;
+  font: normal 24px var(--sans);
+  transition:
+    color 0.3s,
+    background 0.35s,
+    border-color 0.35s;
+}
+#lab .klab-jump:hover i {
+  background: var(--klab-accent);
+  color: #161614;
+  border-color: transparent;
+}
+.klab-space {
+  position: relative;
+  height: clamp(425px, min(49vw, 72svh), 1040px);
+  background: radial-gradient(ellipse closest-side, #f5370511, transparent);
+}
+.klab-sculpture {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.klab-sculpture:active {
+  cursor: grabbing;
+}
+.klab-sculpture:focus-visible {
+  outline: 1px solid var(--klab-accent);
+}
+.klab-axis,
+.klab-legend {
+  position: absolute;
+  inset: 8% 0;
+  pointer-events: none;
+}
+.klab-axis i {
+  position: absolute;
+  color: #fff8;
+  font: 400 23px/1 var(--mono);
+}
+.klab-axis i:nth-child(even) {
+  right: 0;
+}
+.klab-axis i:nth-child(n + 3) {
+  bottom: 0;
+}
+.klab-legend {
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  color: #c8c6be;
+}
+.klab-specimen {
+  color: #ff7452;
+  white-space: pre;
+}
+.klab-no-gl canvas,
+.klab-no-gl .klab-legend {
+  visibility: hidden;
+}
+.klab-no-gl {
+  background: repeating-radial-gradient(
+    ellipse closest-side,
+    transparent 0 5%,
+    var(--klab-accent) 5.1% 5.4%,
+    transparent 5.6% 8%
+  );
+  border-radius: 50%;
+}
+#lab .klab-tabs {
+  position: relative;
+  margin-top: 0;
+  scroll-margin-top: 5vh;
+}
+#lab .klab-tabs button {
+  font-size: clamp(18px, 1.85vw, 36px);
+  padding: clamp(21px, 2vw, 45px) 0;
+  gap: 1.25vw;
+}
+#lab .klab-tabs button > span {
+  align-self: flex-start;
+  margin-top: 0.33em;
+}
+#lab .klab-tabs button::before {
+  display: none;
+}
+#lab .klab-tabs::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 25%;
+  height: 3px;
+  background: var(--klab-accent);
+  transform: translateX(var(--track, 0));
+  transition: transform 0.74s var(--ease);
+}
+#lab[data-current="1"] {
+  --track: 100%;
+}
+#lab[data-current="2"] {
+  --track: 200%;
+}
+#lab[data-current="3"] {
+  --track: 300%;
+}
+#lab .klab-copy {
+  animation: study-write 0.62s var(--ease);
+}
+#lab .klab-surface {
+  animation: scan-in 0.72s var(--ease);
+  position: relative;
+  background: none;
+  color: var(--klab-paper);
+  border: 1px solid var(--klab-rule);
+  --klab-space: clamp(20px, 2.55vw, 64px);
+}
+#lab .klab-surface::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) top left,
+    linear-gradient(currentColor, currentColor) bottom right,
+    linear-gradient(currentColor, currentColor) top right,
+    linear-gradient(currentColor, currentColor) bottom left;
+  background-size: 13px 2px;
+  background-repeat: no-repeat;
+}
+#lab .klab-options,
+#lab .klab-readout {
+  border-color: var(--klab-rule);
+}
+#lab .klab-options button {
+  color: #aaa8a2;
+}
+#lab .klab-options button[aria-pressed="true"],
+#lab .klab-options button:hover {
+  color: var(--klab-paper);
+}
+#lab .klab-options button::after {
+  background: var(--klab-accent);
+}
+#lab .klab-value {
+  color: #ff623b;
+  font-size: clamp(58px, 7.5vw, 142px);
+}
+#lab .klab-lookup .klab-value {
+  font-size: clamp(41px, 4.7vw, 96px);
+}
+#lab .klab-caption {
+  color: #e3e2dc;
+}
+#lab .klab-track {
+  background: #232322;
+  position: relative;
+  height: clamp(25px, 2.25vw, 52px);
+}
+#lab .klab-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 4px,
+    #10100f 4px 6px
+  );
+}
+#lab .klab-track i {
+  background: #efe9db;
+}
+#lab .klab-row + .klab-row .klab-track i {
+  background: var(--klab-accent);
+}
+#lab .klab-code {
+  background: #1c1d1b;
+}
+.klab-editor {
+  min-width: 0;
+}
+#lab .klab-crop[data-option="1"] .klab-frame {
+  left: var(--pan);
+  right: auto;
+  transform: translateX(calc(-1 * var(--pan)));
+  margin: 0;
+}
+.klab-pan,
+#lab .klab-run {
+  color: #e0dbce;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font: 13px/1.4 var(--sans);
+  margin: 14px auto 0;
+}
+.klab-pan input {
+  width: 38%;
+  accent-color: #ff5831;
+  cursor: ew-resize;
+  min-height: 26px;
+}
+#lab .klab-run {
+  color: #ff7653;
+  padding: 8px 12px;
+}
+#lab .klab-run:hover {
+  color: white;
+}
+@keyframes scan-in {
+  from {
+    clip-path: inset(0 0 78%);
+    transform: translateY(26px);
+  }
+  to {
+    clip-path: inset(-4px);
+    transform: none;
+  }
+}
+@keyframes study-write {
+  from {
+    opacity: 0.2;
+    transform: translateX(-18px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .klab-stage {
+      view-timeline: --orbit block;
+    }
+    .klab-intro {
+      animation: orbital linear both;
+      animation-timeline: --orbit;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes orbital {
+      0% {
+        transform: translateY(16%) rotate(-3deg);
+        opacity: 0.2;
+      }
+      35%,
+      65% {
+        transform: none;
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(18%);
+        opacity: 0;
+      }
+    }
+  }
+}
+@media (max-width: 900px) {
+  #lab .klab-tabs button {
+    font-size: 17px;
+  }
+  .klab-space {
+    height: 46vw;
+  }
+  .klab-legend {
+    font-size: 10px;
+  }
+  .klab-axis {
+    inset: 10% 0;
+  }
+}
+@media (max-width: 650px) {
+  #lab {
+    padding-top: 54px;
+  }
+  .klab-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .klab-intro {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 19px 10px;
+    align-items: center;
+  }
+  .klab-intro > span {
+    grid-column: 1/-1;
+  }
+  #lab .klab-intro h2 {
+    margin: 0;
+    font-size: 20.7vw;
+  }
+  #lab .klab-jump {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+    align-items: end;
+    justify-self: end;
+    font-size: 12px;
+  }
+  #lab .klab-jump i {
+    width: 36px;
+    font-size: 20px;
+  }
+  .klab-space {
+    height: 91vw;
+  }
+  .klab-axis i {
+    font-size: 16px;
+  }
+  .klab-legend {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  #lab .klab-tabs button {
+    font-size: clamp(12px, 3.4vw, 17px);
+    padding: 14px 0;
+    align-content: start;
+  }
+  #lab .klab-tabs button > span {
+    margin: 0;
+  }
+  #lab .klab-surface {
+    --klab-space: 16px;
+  }
+  #lab .klab-value {
+    font-size: clamp(46px, 11vw, 59px);
+  }
+  #lab .klab-lookup .klab-value {
+    font-size: 42px;
+  }
+  .klab-pan {
+    font-size: 12px;
+  }
+}
